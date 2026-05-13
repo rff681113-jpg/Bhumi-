@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Premium Access</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#172554,#020617);
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:18px;
+
+overflow-x:hidden;
+}
+
+.main{
+
+width:100%;
+max-width:420px;
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(12px);
+
+border-radius:30px;
+
+padding:18px;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,0.45);
+
+position:relative;
+}
+
+.top-title{
+
+color:white;
+
+font-size:34px;
+
+font-weight:800;
+
+margin-bottom:18px;
+}
+
+.model-box{
+
+width:100%;
+
+border-radius:26px;
+
+overflow:hidden;
+
+position:relative;
+}
+
+.model-box img{
+
+width:100%;
+
+height:350px;
+
+object-fit:cover;
+
+display:block;
+}
+
+.overlay{
+
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(to top,
+rgba(0,0,0,0.55),
+rgba(0,0,0,0.05));
+}
+
+.mini-text{
+
+color:#cbd5e1;
+
+font-size:14px;
+
+margin-top:18px;
+
+line-height:1.6;
+
+text-align:center;
+}
+
+.btn{
+
+width:100%;
+
+padding:17px;
+
+border:none;
+
+border-radius:18px;
+
+margin-top:18px;
+
+font-size:17px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:0.25s;
+}
+
+.btn:hover{
+
+transform:scale(1.02);
+}
+
+.video-btn{
+
+background:
+linear-gradient(135deg,#ff005d,#ff4d6d);
+
+color:white;
+
+box-shadow:
+0 8px 25px rgba(255,0,93,0.35);
+}
+
+.contact-btn{
+
+background:
+linear-gradient(135deg,#00b140,#00d26a);
+
+color:white;
+
+box-shadow:
+0 8px 25px rgba(0,210,106,0.35);
+}
+
+.bottom-ad{
+
+margin-top:24px;
+
+border-radius:20px;
+
+overflow:hidden;
+
+background:#0f172a;
+
+padding:10px;
+
+border:1px solid rgba(255,255,255,0.06);
+}
+
+/* POPUP */
+
+.popup{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,0.72);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:999;
+
+padding:20px;
+}
+
+.popup-box{
+
+width:100%;
+
+max-width:360px;
+
+background:
+linear-gradient(135deg,#0f172a,#111827);
+
+border-radius:30px;
+
+padding:28px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.08);
+
+animation:popupAnim .35s ease;
+}
+
+@keyframes popupAnim{
+
+from{
+
+opacity:0;
+transform:scale(.82);
+}
+
+to{
+
+opacity:1;
+transform:scale(1);
+}
+}
+
+.popup-box h2{
+
+color:white;
+
+font-size:34px;
+
+margin-bottom:10px;
+
+font-weight:800;
+}
+
+.popup-box p{
+
+color:#cbd5e1;
+
+font-size:15px;
+
+line-height:1.7;
+
+margin-bottom:24px;
+}
+
+.popup-btn{
+
+width:100%;
+
+padding:17px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(135deg,#2563eb,#0ea5e9);
+
+color:white;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+box-shadow:
+0 8px 25px rgba(37,99,235,0.4);
+}
+
+.close-btn{
+
+background:none;
+
+border:none;
+
+color:#94a3b8;
+
+margin-top:16px;
+
+font-size:16px;
+
+cursor:pointer;
+}
+
+/* FLOATING AD */
+
+.floating-ad{
+
+position:fixed;
+
+bottom:12px;
+
+right:8px;
+
+z-index:100;
+}
+
+@media(max-width:600px){
+
+.floating-ad{
+
+transform:scale(.88);
+
+transform-origin:bottom right;
+}
+
+.popup-box h2{
+
+font-size:28px;
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="main">
+
+<div class="top-title">
+Premium Access
+</div>
+
+<!-- MODEL IMAGE -->
+
+<div class="model-box">
+
+<img
+src="https://img.sanishtech.com/u/5eec79afb7586ed49bcc65b13f2f6b60.jpg"
+alt="model">
+
+<div class="overlay"></div>
+
+</div>
+
+<div class="mini-text">
+
+Click below button to continue.
+Watch full ad before getting access link.
+
+</div>
+
+<!-- VIDEO BUTTON -->
+
+<button
+class="btn video-btn"
+onclick="openPopup('video')">
+
+📹 Video File
+
+</button>
+
+<!-- CONTACT BUTTON -->
+
+<button
+class="btn contact-btn"
+onclick="openPopup('contact')">
+
+📞 Contact Number
+
+</button>
+
+<!-- BOTTOM AD -->
+
+<div class="bottom-ad">
+
+<script
+async="async"
+data-cfasync="false"
+src="https://pl29411962.profitablecpmratenetwork.com/3438b2291ce9aad43b8f67247221a21b/invoke.js"></script>
+
+<div id="container-3438b2291ce9aad43b8f67247221a21b"></div>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h2 id="popupTitle">
+Access Link
+</h2>
+
+<p id="popupText">
+
+Click below button to generate
+video file download link.
+
+</p>
+
+<button
+class="popup-btn"
+id="popupBtn"
+onclick="showAdAndRedirect()">
+
+📥 Video File Download Link
+
+</button>
+
+<button
+class="close-btn"
+onclick="closePopup()">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- FLOATING SIDE AD -->
+
+<div class="floating-ad">
+
+<script>
+
+atOptions = {
+
+'key' : 'c3f9779e2e69cbe73c251a6ad0a5cde3',
+
+'format' : 'iframe',
+
+'height' : 300,
+
+'width' : 160,
+
+'params' : {}
+
+};
+
+</script>
+
+<script src="https://www.highperformanceformat.com/c3f9779e2e69cbe73c251a6ad0a5cde3/invoke.js"></script>
+
+</div>
+
+<script>
+
+let currentType = "";
+
+function openPopup(type){
+
+currentType = type;
+
+let popupTitle =
+document.getElementById("popupTitle");
+
+let popupText =
+document.getElementById("popupText");
+
+let popupBtn =
+document.getElementById("popupBtn");
+
+/* VIDEO BUTTON */
+
+if(type === "video"){
+
+popupTitle.innerHTML =
+"Access Link";
+
+popupText.innerHTML =
+"Click below button to generate video file download link.";
+
+popupBtn.innerHTML =
+"📥 Video File Download Link";
+
+}
+
+/* CONTACT BUTTON */
+
+else{
+
+popupTitle.innerHTML =
+"Telegram Access";
+
+popupText.innerHTML =
+"Click below button to open telegram contact link.";
+
+popupBtn.innerHTML =
+"📲 Click Here To Telegram";
+
+}
+
+document.getElementById('popup').style.display = 'flex';
+}
+
+function closePopup(){
+
+document.getElementById('popup').style.display = 'none';
+}
+
+function showAdAndRedirect(){
+
+/* DIRECT LINK AD */
+
+window.open(
+'https://www.profitablecpmratenetwork.com/wy6kpwcty?key=24ee666144412888588ef8cab686b622',
+'_blank'
+);
+
+/* POPUNDER SCRIPT */
+
+setTimeout(() => {
+
+let s = document.createElement('script');
+
+s.src =
+'https://pl29411956.profitablecpmratenetwork.com/ff/5f/15/ff5f151fde67b8da8f301e3ddc35155e.js';
+
+document.body.appendChild(s);
+
+},1500);
+
+/* REDIRECT */
+
+setTimeout(() => {
+
+if(currentType === 'video'){
+
+/* VIDEO LINK */
+
+window.location.href =
+'https://example.com/video-link';
+
+}else{
+
+/* TELEGRAM LINK */
+
+window.location.href =
+'https://t.me/Wearelove123';
+
+}
+
+},5000);
+
+}
+
+</script>
+
+</body>
+  </html>
